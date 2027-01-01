@@ -1,0 +1,153 @@
+/* Same 2560 × 1440 stage as the game, so type, image and touch areas scale together. */
+.history-cover {
+  --gold: #ffe5ab;
+  --ivory: #fffdf3;
+  font-family: '思源宋体', 'Songti SC', SimSun, serif;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--ivory);
+  background-position: center;
+  isolation: isolate;
+}
+.history-cover::before, .history-cover::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.history-cover::before {
+  background: linear-gradient(90deg,rgba(2,22,34,.64),rgba(0,31,46,.34) 31%,transparent 61%),
+              linear-gradient(0deg,rgba(4,21,37,.62),transparent 22%);
+}
+.history-cover::after {
+  background:
+    radial-gradient(ellipse 22px 22px at 72.3% 45.6%, #fffbde, #fff5b700),
+    radial-gradient(ellipse 155px 110px at 72.3% 45.6%, #ffd09684, #ffe98f00),
+    radial-gradient(ellipse 10px 10px at 83% 41%, #e2fffd,transparent),
+    radial-gradient(ellipse 7px 7px at 66% 37%, #e2fffd,transparent);
+  animation: history-light 4.1s ease-in-out infinite alternate;
+  mix-blend-mode: screen;
+}
+@keyframes history-light {from{opacity:.11}to{opacity:1}}
+.history-cover .mast{
+  pointer-events:none; position:absolute; left:173px; top:110px; z-index:1;
+  display:flex; gap:24px; align-items:center; font-family:"Microsoft YaHei",sans-serif;
+  font-weight:400; letter-spacing:5px; font-size:33px; line-height:1.55;
+  text-shadow:0 2px 13px #0b2936;
+}
+.mast .schoolmark{width:94px;height:94px;object-fit:contain;filter:brightness(0) invert(1);opacity:.95}
+.mast .school{display:block; font-size:24px;letter-spacing:10px;opacity:.94}
+.history-cover .namemark{
+  position:absolute; left:143px; top:362px; z-index:1; margin:0;
+  text-shadow:0 9px 20px #071a29a6, 0 2px 5px #29505b8c;
+  pointer-events:none;
+}
+.history-cover h1,.history-menu-title{
+  font:normal 213px/1.11 STXingkai,'华文行楷',KaiTi,'Kaiti SC','思源宋体',serif;
+  padding:0; margin:0; letter-spacing:.018em;
+}
+.history-cover h1 span {display:block;color:var(--gold);margin-left:112px}
+.history-cover .byline{display:flex;align-items:center;gap:32px;color:#fffbed; margin:51px 0 0 62px;font-size:37px;letter-spacing:12px;}
+.byline::before,.byline::after{content:'';width:95px;height:2px;background:var(--gold)}
+.history-cover .enter-cue{
+  position:absolute;z-index:1;left:209px;top:1103px;
+  font-family:"Microsoft YaHei",sans-serif;display:flex;align-items:center;gap:22px;
+  font-size:42px;font-weight:400;letter-spacing:10px;color:#fffdeb;padding:14px 0 22px;
+  text-shadow:0 3px 10px #062231; border-bottom:2px solid #ffedbc9e;
+}
+.enter-cue b{display:block;width:18px;height:18px;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 15px #ffcf75;margin-left:5px;margin-right:10px;animation:history-light 1.7s ease-in-out infinite alternate}
+.enter-cue::after{content:'⟶';font:44px/1 serif;color:var(--gold);transition:transform .4s ease}
+.history-cover:hover .enter-cue::after{transform:translateX(13px)}
+.history-cover .loom{position:absolute;left:185px;right:130px;bottom:67px;z-index:1;font-family:"Microsoft YaHei",sans-serif;display:flex;justify-content:space-between;align-items:center;font-size:25px;letter-spacing:4px;color:#fcfafa;opacity:.88;text-shadow:0 2px 10px #092c41}
+.history-cover .loom span:last-child{font:31px/1.4 Georgia;letter-spacing:6px}
+body .html-body__title-enter{cursor:pointer;background:#0d293c}
+body .html-body__title-enter .title-enter__initial-background{background:#0a2739 url('./background/title.jpg') center/cover no-repeat}
+body .html-body__title-enter .title-enter__white-background{background:linear-gradient(120deg,#133d51,#aec3c585 74%,#fff3)}
+.history-menu::before{background:linear-gradient(90deg,#031927e8,#012138a1 22%,transparent 54%),linear-gradient(0deg,#03171f6b,transparent 20%)}
+.history-menu-title{position:absolute;top:151px;left:149px;font-size:117px;line-height:1.13;text-shadow:0 4px 12px #0c1e42bb;z-index:1}
+.history-menu-title span{display:block;color:var(--gold);margin-left:80px}
+.history-menu .menu-core{padding:0;left:190px;top:479px;bottom:auto;height:auto;justify-content:flex-start;gap:8px;z-index:2}
+.history-menu .menu-core>div{padding:0 0 0 48px;position:relative;line-height:105px;margin:5px 0;transition:transform .18s ease;cursor:pointer;}
+.history-menu .menu-core>div:hover{padding:0 0 0 48px;transform:translateX(13px)}
+.history-menu .menu-core>div::before{content:'';position:absolute;top:calc(50% - 8px);left:0;width:14px;height:14px;border:2px solid #fbd797;transform:rotate(45deg);opacity:.87;}
+.history-menu .menu-core>div:hover::before,.history-menu .menu-core>div:first-child::before{background:#ffe8b9;box-shadow:0 0 19px #f7ca6c}
+.history-menu .menu-core>div>div{font-size:54px;line-height:1.3;letter-spacing:10px;padding:0;vertical-align:middle;position:relative}
+.history-menu .menu-core>div>div>span{padding:0;left:0;top:0}
+.history-menu .loom{bottom:74px}
+@media (prefers-reduced-motion:reduce){.history-cover::after,.enter-cue b{animation:none}}
+
+/* Keep the standard WebGAL controls legible over the light exhibition panels. */
+#root [class*="TextBox_Background"] {
+  background:linear-gradient(180deg,rgba(3,21,34,0),rgba(3,21,34,.72) 35%,#031724 100%) !important;
+  -webkit-mask:none !important;
+  mask:none !important;
+}
+/* All glyphs exist before the typewriter starts. Fit long historical lines in
+   the 234px dialogue area from the first frame, preserving short-line spacing. */
+#textBoxMain > div:last-child:not([style*="230%"]):has(> div > span:nth-child(42)) {
+  letter-spacing:.04em;
+  line-height:min(1.46em, 76px) !important;
+}
+#textBoxMain > div:last-child[style*="230%"] {
+  line-height:1.9em !important;
+  letter-spacing:.04em;
+}
+#textBoxMain > div:last-child[style*="230%"]:has(> div > span:nth-child(53)) {
+  font-size:214% !important;
+  line-height:1.37em !important;
+}
+#root [class*="Choose_item_outer"] { width:72%; }
+#root [class*="Choose_item_outer"] > div {
+  color:#0d3443;
+  line-height:1.45;
+  border:2px solid #f2d59a;
+  background:rgba(255,252,243,.96);
+  border-radius:4px;
+  box-shadow:0 6px 30px #06172b55;
+  transition:color .18s,background .18s;
+}
+#root [class*="Choose_item_outer"] > div:hover {
+  color:#ffe6b2;
+  background:rgba(7,42,58,.98);
+}
+
+/* Illustrated intertitles still use the engine’s line-by-line timing and skip controls. */
+#introContainer > div[style*="url("] > div {
+  height:100%;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  background:linear-gradient(92deg,rgba(3,21,34,.9),rgba(6,31,47,.67) 43%,rgba(6,25,38,.2) 95%);
+  text-shadow:0 4px 14px #081521;
+  color:#fffdf4;
+  font-family:"思源宋体","Songti SC",SimSun,serif;
+  letter-spacing:3px;
+  line-height:1.9;
+}
+#introContainer > div[style*="url("] > div::before {
+  content:"";
+  display:block;
+  width:108px;
+  border-top:5px solid #ffe3a1;
+  margin-bottom:30px;
+}
+#introContainer > div[style*="url("] > div > div:first-child {
+  font-size:1.3em;
+  letter-spacing:6px;
+  color:#ffe6b4;
+  margin-bottom:12px;
+}
+
+/* Long names of degree programs on the 1978 card fit on one line at a time. */
+#introContainer > div[style*="bg_djs21_room"] > div { font-size:.67em; }
+#introContainer > div[style*="bg_woodbox_1961"] > div > div:first-child { font-size:1.12em; }
+/* Keep the three creators' names and their shared credit on a single line. */
+#introContainer > div[style*="bg_new_building_dusk"] > div {
+  font-size:.76em;
+  letter-spacing:2px;
+}
+#introContainer > div[style*="bg_system"] > div {font-size:.92em}

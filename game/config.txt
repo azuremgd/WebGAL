@@ -1,0 +1,6 @@
+Game_name:薪火相传·计往开来：华科大计算机学院院史互动体验;
+Game_key:hustCsHistory2026Full1;
+Title_img:title.jpg;
+Title_bgm:bgm_modern.mp3;
+Enable_Appreciation:true;
+Default_Language:zh_CN;
